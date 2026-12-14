@@ -276,7 +276,7 @@ async function sendResultsByEmail() {
 
         const data = await response.json();
 
-        if (response.ok && data.success) {
+        if (response.ok && data.ok) {
             feedback.textContent = `¡Reporte enviado exitosamente a ${email}! Revisa tu bandeja de entrada.`;
             feedback.className = "text-xs mt-2 text-[#00d2c4] font-semibold";
         } else {
