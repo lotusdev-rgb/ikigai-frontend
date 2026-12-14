@@ -276,10 +276,11 @@ async function sendResultsByEmail() {
 
         const data = await response.json();
 
-        if (response.ok && data.ok) {
+       if (response.ok && (data.ok || data.success)) {
             feedback.textContent = `¡Reporte enviado exitosamente a ${email}! Revisa tu bandeja de entrada.`;
             feedback.className = "text-xs mt-2 text-[#00d2c4] font-semibold";
-        } else {
+        }
+        else {
             feedback.textContent = data.message || "Error al procesar el envío. Inténtalo de nuevo.";
             feedback.className = "text-xs mt-2 text-red-400 font-medium";
         }
